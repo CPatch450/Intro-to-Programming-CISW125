@@ -26,7 +26,8 @@ locations={ #quick base facts that need nested
 #text walking simulator, 1 or 2 user input kind of situation based on selected location like in civil war example
 #remember equations for purchased items to subtract from total and conversions for local currency
 #3 max purchases on some locations - on other locations maybe do 1 expensive souvenir and 1 small snack purchase
-#purchase 1 done for brussels and bologna - bologna needs an expensive souvenir maybe tied to kimi or the university
-#1 of the oslo purchases has to be a coffee and pastry at a bakery
+#purchase 1 done for brussels, oslo and bologna
+
+#Bologna DONE
 
 #Cost of flights may need adjusted to avoid large gaps in left over funds for when the text walking simulator starts/travelChoice branches

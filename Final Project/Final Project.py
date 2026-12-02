@@ -11,25 +11,27 @@ import time #For the sleep (pauses) to space out dialogue
 
 locations={ #Nested dictionaries
     "Bologna, Italy": {
-        "quick facts":"Although Bologna is not the capital, it's become a huge tourist attraction thanks to its hidden canals and the University of Bologna- which is "
-        "the oldest university in operation to this day and was built in 1088. It's no secret that Italians love their pasta- and it's actually believed that the creation "
+        "quick facts":"Although Bologna is not the capital, it's become a huge tourist attraction thanks to its hidden canals and the University of Bologna- which is \n"
+        "the oldest university in operation to this day and was built in 1088. It's no secret that Italians love their pasta- and it's actually believed that the creation \n"
         "of tagliatelle, lasagna and tortellini are tied to the city here",
-        "culture":"The cultue in and around the city here has been greatly influenced by the University and focusses on fun, community, experiences and education."
+        "culture":"The cultue in and around the city here has been greatly influenced by the University and focusses on fun, community, experiences and education. \n"
         "Toursists often come to Bologna looking for a quick get away with good food but often leave with fond memories and real connections.",
-        "landmarks/celebrities":"The undeniably beautiful red terracotta roofs of the buildings here stand proud and host homes to many great attractions and people."
+        "landmarks/celebrities":"The undeniably beautiful red terracotta roofs of the buildings here stand proud and host homes to many great attractions and people. \n"
         "Such as the youngest ever Formula 1 World Champion, Kimi Antionelli, or even the UNESCO Porticoes and the medieval Asinelli and Garisenda towers."
         },
     "Barcelona, Spain": {
         "quick facts":"Barcelona is the capital of Spain",
         "culture":"La Diada de Sant Jordi holiday celebrated on April 23",
-        "landmarks/celebrities":"Barcelona is home to 9 of the UNESCO world heritage sites",
+        "landmarks/celebrities":"Barcelona is home to 9 of the UNESCO world heritage sites! The sites here are: Park Güell, Palau Güell, Casa Milà, Casa Vicens, Sagrada Família \n"
+        "Casa Batlló, Crypt of Colònia Güell, Palau de la Música Catalana and Hospital de Sant Pau",
     },
     "Brussels, Belgium": {
-        "quick facts":"Brussels serves as the capital of Belgium where the official languanges include French, German and Dutch. It's said that the Belgium International airport"
+        "quick facts":"Brussels serves as the capital of Belgium where the official languanges include French, German and Dutch. It's said that the Belgium International airport \n"
         "has one of the highest sales of chocolates in the world.",
-        "culture":"Brussels is a very international and cultered feeling city. In a recent census, there was more than 180 nationalities listed and more than 100 languages.",
-        "landmarks/celebrities":"Not many people are aware, but many famous comics have come from the Brussels area- including Tintin and The Smurfs. Beyond the comic realm however, "
-        "there's still plenty to see. Like the NATO headquarters",
+        "culture":"Brussels is a very international and cultered feeling city with an ever accepting and loving community full of neighbors. In a recent census, there was more than \n"
+        "180 nationalities listed and more than 100 languages.",
+        "landmarks/celebrities":"Not many people are aware, but many famous comics have come from the Brussels area- including Tintin and The Smurfs. Beyond the comic realm however, \n"
+        "there's still plenty to see. Like the NATO headquarters, the Mont Des Arts or even the Atonium",
     },
     "Vienna, Austria": {
         "quick facts":"test vienna quick facts",
@@ -199,24 +201,32 @@ def travelChoice(money):
     while valid == False:
         choice=input("Where do you want to go? (1) Bologna, (2) Barcelona, (3) Brussels, (4) Vienna, (5) Oslo: ")
         if choice == "1":
-            Bologna(money, flight, travelMoney)
+            Bologna(flight, travelMoney)
+            leftOver = Bologna(flight, travelMoney)
             valid = True
         elif choice == "2":
-            Barcelona(money, flight, travelMoney)
+            Barcelona(flight, travelMoney)
+            leftOver = Barcelona(flight, travelMoney)
             valid = True
         elif choice == "3":
-            Brussels(money, flight, travelMoney)
+            Brussels(flight, travelMoney)
+            leftOver = Brussels(flight, travelMoney)
             valid = True
         elif choice == "4":
-            Vienna(money, flight, travelMoney)
+            Vienna(flight, travelMoney)
+            leftOver = Vienna(flight, travelMoney)
             valid = True
         elif choice == "5":
-            Oslo(money, flight, travelMoney)
+            Oslo(flight, travelMoney)
+            leftOver = Oslo(flight, travelMoney)
             valid = True
         else:
             print("Invalid input!")
+    print("Knowing you have to leave puts a small damper on your mood, but at least you were able to enjoy your time off work!")
+    if leftOver > 0:
+        print(f"And you still have ${leftOver} left!")
 
-def Bologna(money, cost, funds): #Money = starting TotalUSD, cost = flight cost, funds = travelMoney (which will be the money that is drawn from for the user choices)
+def Bologna(cost, funds): #Money = starting TotalUSD, cost = flight cost, funds = travelMoney (which will be the money that is drawn from for the user choices)
     print(f"Great choice! It looks like the flights are only ${cost} too! That leaves you ${funds}")
     print("The first thing you see upon arriving here is the local market.\nThere are stalls and stalls of countless vendors and local farmers selling their fresh produce")
     print("It costs $15, You've never seen fruit so fresh in your life")
@@ -235,12 +245,34 @@ def Bologna(money, cost, funds): #Money = starting TotalUSD, cost = flight cost,
                 valid = True
             else:
                 print("Invalid input!") #add timeskip and 1 more choice for a more expensive souvenir, maybe switch other locations to 3 small options
+    print("After exploring more and talking to some of the locals, you decide you have to visit the famed University of Bologna as your last activity before you leave")
+    print("While visiting the legnedary univerisity's bookshop you find an amazing book right up your alley that piques your interest and a warm hoodie. The total is $60")
+    if funds < 50:
+        print("Unfortunately you don't have enough. You'll plan better next vacation")
+    elif funds > 50:
+        valid = False
+        while valid == False:
+            buy1=input(f"You have ${funds}. Would you like to purchase some? y/n ").lower()
+            if buy1 == "y":
+                funds = funds - 50
+                print(f"You have ${funds} left. You're so happy with your souvenirs! Definetely worth the money")
+                valid = True
+            elif buy1 == "n":
+                print("Just roaming the halls and the free post cards will make do")
+                valid = True
+            else:
+                print("Invalid input!")
+    leftOver = funds
+    return leftOver
+
             
 
-def Barcelona(money, cost, funds):
+def Barcelona(cost, funds):
     print(f"Great choice! It looks like the flights are only ${cost} too! That leaves you ${funds}")
+    leftOver = funds
+    return leftOver
 
-def Brussels(money, cost, funds):
+def Brussels(cost, funds):
     print(f"Great choice! It looks like the flights are only ${cost} too! That leaves you ${funds}")
     print("And of course, immediately after landing you're bombarded by the heavenly smell of chocolate")
     print("There's too many shops in the airport to count and all of the displays leave your mouth watering. A quick sample pack costs $25")
@@ -259,12 +291,36 @@ def Brussels(money, cost, funds):
                 valid = True
             else:
                 print("Invalid input!")
+    leftOver = funds
+    return leftOver
 
-def Vienna(money, cost, funds):
+def Vienna(cost, funds):
     print(f"Great choice! It looks like the flights are only ${cost} too! That leaves you ${funds}")
+    leftOver = funds
+    return leftOver
 
-def Oslo(money, cost, funds):
+def Oslo(cost, funds):
     print(f"Great choice! It looks like the flights are only ${cost} too! That leaves you ${funds}")
+    print("The only downside to the flight is the jet lag that hits you like a truck. You decide you immediately need caffeine after checking into your hotel")
+    print("Lucky for you, there's a cute bakery just across the street from the hotel! It looks like a a warm pastry named Skolebrød and a hot coffee costs $20")
+    if funds < 20:
+        print("Unfortunately you don't have enough. You'll plan better next vacation")
+    elif funds > 20:
+        valid = False
+        while valid == False:
+            buy1=input(f"You have ${funds}. Would you like to purchase some? y/n ").lower()
+            if buy1 == "y":
+                funds = funds - 20
+                print(f"You have ${funds} left. The Skolebrød is the best tasting pastry you've ever had and the coffee is definetely on par!")
+                valid = True
+            elif buy1 == "n":
+                print("You should probably go take a nap at the hotel anyways")
+                valid = True
+            else:
+                print("Invalid input!")
+    leftOver = funds
+    return leftOver
+
 
 
 
@@ -293,10 +349,14 @@ while validScratch == False:
         time.sleep(1.25)
         print(f"You Won! You won ${lottery}! And there's some travel agents info attached")
         print("It's definetely time for a vacation!")
-        travelDisplay()
+        travelDisplay() #Goes to the dictionary run through section and starts the chain of Def's that follow
+        print("...")
+        time.sleep(1)
+        print("You definetely feel a little sad when your plane touches down in the US. Going to work might suck but at least you feel refreshed and you promise to take the reminder to breathe with you") #End of the program for the user
         validScratch = True
     else: #Easier to check for inputted invalid string input by keeping the input as a string and labelling 1 and 2 as strings
         print("Invalid input!")
+
 
 
 
