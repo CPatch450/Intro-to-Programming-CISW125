@@ -269,6 +269,8 @@ def Bologna(cost, funds): #Money = starting TotalUSD, cost = flight cost, funds 
 
 def Barcelona(cost, funds):
     print(f"Great choice! It looks like the flights are only ${cost} too! That leaves you ${funds}")
+    #Park (food vendor in city)
+    #Sight seeing tour through city
     leftOver = funds
     return leftOver
 
@@ -296,6 +298,8 @@ def Brussels(cost, funds):
 
 def Vienna(cost, funds):
     print(f"Great choice! It looks like the flights are only ${cost} too! That leaves you ${funds}")
+    #Convenience sotre with keychains and stamps for scrapbooking
+    #
     leftOver = funds
     return leftOver
 
